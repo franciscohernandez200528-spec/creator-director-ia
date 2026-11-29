@@ -1,0 +1,25 @@
+{
+  "zona_horaria": "America/Santiago",
+  "bloques_fijos": [
+    { "actividad": "Estudio / Clases", "dias": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"], "hora": "08:30 - 13:30" },
+    { "actividad": "Entrenamiento", "dias": ["Lunes", "Miércoles", "Viernes", "Sábado"], "hora": "17:00 - 18:30" }
+  ],
+  "bloques_youtube": [
+    { "tarea": "Guion + Grabación (1 sesión fuerte)", "dia": "Martes", "hora": "16:00 - 18:30" },
+    { "tarea": "Edición Video Largo + 2 Shorts", "dia": "Jueves", "hora": "16:00 - 18:30" },
+    { "tarea": "Publicación Video Largo (Horario Prime)", "dia": "Viernes", "hora": "19:00" },
+    { "tarea": "Publicación Short Viral", "dia": "Domingo", "hora": "18:00" }
+  ]
+}{
+  "zona_horaria": "America/Santiago",
+  "bloques_fijos": [
+    { "actividad": "Estudio / Clases", "dias": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"], "hora": "08:30 - 13:30" },
+    { "actividad": "Entrenamiento", "dias": ["Lunes", "Miércoles", "Viernes", "Sábado"], "hora": "17:00 - 18:30" }
+  ],
+  "bloques_youtube": [
+    { "tarea": "Guion + Grabación (1 sesión fuerte)", "dia": "Martes", "hora": "16:00 - 18:30" },
+    { "tarea": "Edición Video Largo + 2 Shorts", "dia": "Jueves", "hora": "16:00 - 18:30" },
+    { "tarea": "Publicación Video Largo (Horario Prime)", "dia": "Viernes", "hora": "19:00" },
+    { "tarea": "Publicación Short Viral", "dia": "Domingo", "hora": "18:00" }
+  ]
+}
