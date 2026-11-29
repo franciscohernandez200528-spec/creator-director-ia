@@ -2,9 +2,8 @@ name: Reporte Mensual de Tendencias Gaming 2026
 
 on:
   schedule:
-    # Se ejecuta el día 1 de cada mes a las 09:00 UTC
     - cron: '0 9 1 * *'
-  workflow_dispatch: # Te permite ejecutarlo manualmente cuando quieras con un clic
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -25,23 +24,52 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Generar reporte mensual de juegos y horarios
+      - name: Generar reporte mensual
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python -c "
-          from cerebro_director import hablar_con_director
-          from datetime import datetime
-          mes = datetime.now().strftime('%B %Y')
-          reporte = hablar_con_director(f'Genera el reporte mensual de {mes}: Top 5 juegos por moda/relevancia/comunidad, 3 nichos sin saturar para canal nuevo +13, cambios recientes en políticas de YouTube y ajuste de horarios.')
-          with open('REPORTE_MENSUAL.md', 'w', encoding='utf-8') as f:
-              f.write(reporte)
-          "
+        run: python generar_reporte.py
 
       - name: Guardar reporte en el repositorio
         run: |
           git config user.name "Director Creativo Bot"
           git config user.email "bot@github.com"
           git add REPORTE_MENSUAL.md
-          git commit -m "Actualización mensual de tendencias y estrategia" || exit 0
+          git commit -m "Actualización mensual de tendencias" || exit 0
+          git pushname: Reporte Mensual de Tendencias Gaming 2026
+
+on:
+  schedule:
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  actualizar-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Generar reporte mensual
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python generar_reporte.py
+
+      - name: Guardar reporte en el repositorio
+        run: |
+          git config user.name "Director Creativo Bot"
+          git config user.email "bot@github.com"
+          git add REPORTE_MENSUAL.md
+          git commit -m "Actualización mensual de tendencias" || exit 0
           git push
