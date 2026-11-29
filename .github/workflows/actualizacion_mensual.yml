@@ -35,41 +35,4 @@ jobs:
           git config user.email "bot@github.com"
           git add REPORTE_MENSUAL.md
           git commit -m "Actualización mensual de tendencias" || exit 0
-          git pushname: Reporte Mensual de Tendencias Gaming 2026
-
-on:
-  schedule:
-    - cron: '0 9 1 * *'
-  workflow_dispatch:
-
-permissions:
-  contents: write
-  models: read
-
-jobs:
-  actualizar-radar:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Instalar dependencias
-        run: pip install -r requirements.txt
-
-      - name: Generar reporte mensual
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python generar_reporte.py
-
-      - name: Guardar reporte en el repositorio
-        run: |
-          git config user.name "Director Creativo Bot"
-          git config user.email "bot@github.com"
-          git add REPORTE_MENSUAL.md
-          git commit -m "Actualización mensual de tendencias" || exit 0
           git push
